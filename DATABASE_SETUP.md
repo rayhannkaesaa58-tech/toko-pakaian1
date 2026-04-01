@@ -1,52 +1,121 @@
-# Database Setup - Toko Pakaian
+# ⚠️ SETUP DATABASE - PENTING!
 
-Panduan complete setup untuk database Supabase.
+## 🚨 MASALAH DITEMUKAN
+Register gagal karena **table `users` belum dibuat** dengan kolom `password`.
 
-## Prerequisites
+Error message: `Could not find the 'password' column of 'users'`
 
-- Akun Supabase aktif
-- Akses ke Supabase dashboard
-- Credentials Supabase disiapkan
+---
 
-## Database Schema
+## ✅ SOLUSI: Buat Tables di Supabase
 
-### 1. Users Table
+### Langkah 1: Buka Supabase Dashboard
+1. Go to: https://supabase.com/dashboard
+2. Login dengan akun Anda
+3. Pilih project: **strzymbfstqdvitifoep**
 
-Table untuk menyimpan data user.
+### Langkah 2: Buka SQL Editor
+1. Di sidebar kiri, cari "SQL Editor"
+2. Klik "New Query"
+3. Atau klik menu dropdown dan pilih "Create a new query"
+
+### Langkah 3: Copy-Paste SQL INI
+
+⚠️ **COPY SEMUA SQL DIBAWAH INI:**
 
 ```sql
-CREATE TABLE users (
-  id bigint PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-  email text UNIQUE NOT NULL,
-  password text NOT NULL,
-  full_name text NOT NULL,
-  created_at timestamp with time zone NOT NULL DEFAULT now(),
-  updated_at timestamp with time zone NOT NULL DEFAULT now()
+-- Create users table
+CREATE TABLE IF NOT EXISTS users (
+  id BIGINT PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+  email TEXT UNIQUE NOT NULL,
+  password TEXT NOT NULL,
+  full_name TEXT NOT NULL,
+  created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now(),
+  updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()
 );
 
--- Create index untuk email
-CREATE INDEX users_email_idx ON users(email);
+-- Create index untuk email lookup
+CREATE INDEX IF NOT EXISTS users_email_idx ON users(email);
+
+-- Create products table  
+CREATE TABLE IF NOT EXISTS products (
+  id BIGINT PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+  user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  name TEXT NOT NULL,
+  description TEXT,
+  price BIGINT NOT NULL,
+  stock BIGINT NOT NULL,
+  image_url TEXT,
+  category TEXT,
+  created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now(),
+  updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()
+);
+
+-- Create index untuk product user_id lookup
+CREATE INDEX IF NOT EXISTS products_user_id_idx ON products(user_id);
 ```
 
-### 2. Products Table
+### Langkah 4: Jalankan SQL
+1. Paste SQL di atas ke SQL Editor
+2. Klik tombol "Run" (hijau, di top-right)
+3. Tunggu sampai selesai (tidak ada error)
 
-Table untuk menyimpan data produk pakaian.
+### Langkah 5: Verifikasi Tables di Supabase
+1. Buka "Table Editor" di sidebar kiri
+2. Pastikan ada 2 table:
+   - ✅ `users` - dengan columns: id, email, **password**, full_name, created_at, updated_at
+   - ✅ `products` - dengan columns: id, user_id, name, description, price, stock, image_url, category, created_at, updated_at
 
-```sql
-CREATE TABLE products (
-  id bigint PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-  user_id bigint NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  name text NOT NULL,
-  description text,
-  price bigint NOT NULL,
-  stock bigint NOT NULL,
-  category text,
-  size text,
-  color text,
-  image_url text,
-  created_at timestamp with time zone NOT NULL DEFAULT now(),
-  updated_at timestamp with time zone NOT NULL DEFAULT now()
-);
+---
+
+## 🧪 Test Register Setelah Database Setup
+
+Setelah table terbuat, test di terminal:
+
+```bash
+cd c:\toko-pakaian\backend
+node test-register.js
+```
+
+**Expected output:**
+```
+✅ User created successfully
+✅ User found
+✅ Password valid
+```
+
+Jika berhasil, register siap digunakan!
+
+---
+
+## 🔧 Environment Variables
+
+Backend `.env` sudah dikonfigurasi:
+```env
+SUPABASE_URL=https://strzymbfstqdvitifoep.supabase.co
+SUPABASE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+**Jangan diubah!** ✅
+
+---
+
+## 🆘 Troubleshooting
+
+### ❌ Masih Error "Could not find 'password' column"
+- Table belum terbuat/update
+- Ulang Langkah 3-4 di atas
+
+### ❌ Error "duplicate key value violates unique constraint"
+- Email sudah terdaftar di database
+- Gunakan email BARU untuk test
+
+### ❌ "Connection refused"
+- Backend tidak running
+- Terminal baru, jalankan: `cd c:\toko-pakaian\backend && npm run dev`
+
+---
+
 
 -- Create index untuk user_id dan category
 CREATE INDEX products_user_id_idx ON products(user_id);

@@ -1,16 +1,11 @@
 {
   "name": "toko-pakaian-backend",
   "version": "1.0.0",
-  "description": "API Backend untuk Toko Pakaian",
-  "main": "server.js",
   "type": "module",
   "scripts": {
     "dev": "node --watch server.js",
     "start": "node server.js"
   },
-  "keywords": ["clothing", "shop", "api"],
-  "author": "",
-  "license": "ISC",
   "dependencies": {
     "express": "^4.18.2",
     "cors": "^2.8.5",
@@ -19,8 +14,5 @@
     "bcryptjs": "^2.4.3",
     "@supabase/supabase-js": "^2.38.4",
     "axios": "^1.6.2"
-  },
-  "devDependencies": {
-    "nodemon": "^3.0.2"
   }
 }

@@ -1,13 +1,26 @@
-# Toko Pakaian - Clothing Shop Website
+# 🛍️ Toko Pakaian - Clothing Store
 
-Website marketplace toko pakaian dengan fitur CRUD lengkap, menggunakan React-Vite, Node.js/Express, dan Supabase.
+Complete clothing store application. Ready to use!
 
-## 📋 Fitur
+## 🚀 Quick Start
 
-✅ CRUD Operations - Create, Read, Update, Delete produk pakaian
-✅ User Authentication - Register, Login, Logout dengan JWT
-✅ Protected Routes - Hanya user yang login bisa manage produk
-✅ Modern UI - Desain fresh dengan warna Teal & White
+### 1. Setup Database
+```bash
+# Copy SQL dari SETUP_DATABASE.sql
+# Jalankan di Supabase SQL Editor
+```
+
+### 2. Install & Run
+```bash
+# Backend
+cd backend && npm install && npm run dev
+
+# Frontend (new terminal)
+cd frontend && npm install && npm run dev
+```
+
+### 3. Open Browser
+http://localhost:3000 → Register → Login → Manage Products
 ✅ Responsive Design - Mobile-friendly interface
 ✅ Real-time Database - Integrasi Supabase
 ✅ Error Handling - Notifikasi error yang user-friendly

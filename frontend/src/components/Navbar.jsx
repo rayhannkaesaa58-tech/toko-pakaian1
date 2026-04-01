@@ -1,8 +1,10 @@
 import { Link, useNavigate } from 'react-router-dom'
-import './Navbar.css'
+import { useCart } from '../context/CartContext'
+import '../App.css'
 
 function Navbar({ user, onLogout }) {
   const navigate = useNavigate()
+  const { getTotalItems } = useCart()
 
   const handleLogout = () => {
     onLogout()
@@ -11,36 +13,26 @@ function Navbar({ user, onLogout }) {
 
   return (
     <nav className="navbar">
-      <div className="navbar-container">
-        <Link to="/" className="navbar-logo">
-          👗 Toko Pakaian
+      <div className="navbar-content">
+        <Link to="/" className="navbar-brand">
+          👕 Toko Pakaian
         </Link>
-        <ul className="nav-menu">
-          <li>
-            <Link to="/" className="nav-link">Beranda</Link>
-          </li>
+        <ul className="navbar-menu">
+          <Link to="/checkout" className="nav-link cart-link">
+            🛒 Keranjang ({getTotalItems()})
+          </Link>
           {user ? (
-            <>
-              <li>
-                <Link to="/manage" className="nav-link">Kelola Produk</Link>
-              </li>
-              <li>
-                <span className="nav-user">{user.full_name}</span>
-              </li>
-              <li>
-                <button onClick={handleLogout} className="btn-logout">
-                  Logout
-                </button>
-              </li>
-            </>
+            <div className="user-menu">
+              <span>Hi, {user.username}</span>
+              <Link to="/manage" className="nav-link">Manage Products</Link>
+              <button className="btn-logout" onClick={handleLogout}>
+                Logout
+              </button>
+            </div>
           ) : (
             <>
-              <li>
-                <Link to="/login" className="nav-link">Login</Link>
-              </li>
-              <li>
-                <Link to="/register" className="btn-primary">Daftar</Link>
-              </li>
+              <Link to="/login" className="nav-link">Login</Link>
+              <Link to="/register" className="nav-link">Register</Link>
             </>
           )}
         </ul>
